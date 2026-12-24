@@ -74,16 +74,27 @@ const projects = [
     demo:null
   },
   {
-    idx:'09', name:'桌面壁纸引擎', en:'DeskCanvas',
-    desc:'自制桌面壁纸软件：导入图片、网页、视频设为电脑壁纸，支持接入 AI 生成壁纸，把整个屏幕变成你的画布。',
-    tags:['TypeScript','桌面应用','壁纸工具'], cat:'WALLPAPER',
-    cta:'桌面即画布',
-    cover:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/covers/deskcanvas.jpg',
-    repo:'https://github.com/KBrown102/deskcanvas',
+    idx:'09', name:'WildCode 桌面壁纸', en:'WildCode Wallpaper',
+    desc:'Windows 桌面壁纸软件：图片、HTML 动态页面、视频都能一键铺到桌面，支持 AI 生成壁纸、主题包与界面皮肤。',
+    tags:['Electron','TypeScript','桌面应用'], cat:'WALLPAPER',
+    cta:'访问官网',
+    cover:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/wallpaper/wall-aurora.jpg',
+    site:'https://wallpaper.wildcode.cn',
+    repo:'https://github.com/KBrown102/wildcode-wallpaper',
     demo:null
   },
   {
-    idx:'10', name:'时空立方体', en:'Space-Time Cube',
+    idx:'10', name:'WildCode 工具箱', en:'WildCode Toolbox',
+    desc:'Windows 系统清理与效率工具箱：内存清理、垃圾扫描、进程与开机项管理，外加文件互传、Everything 式搜索等八个组件。',
+    tags:['Python','WebView2','Windows 工具'], cat:'TOOL',
+    cta:'访问官网',
+    cover:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/toolbox/bg-deep.jpg',
+    site:'https://toolbox.wildcode.cn',
+    repo:'https://github.com/KBrown102/wildcode-toolbox',
+    demo:null
+  },
+  {
+    idx:'11', name:'时空立方体', en:'Space-Time Cube',
     desc:'把视频每一帧按时间堆叠成半透明柱体——用伪 4D 的视角看 3D 的世界，运动的轨迹在柱体里变成发光的“世界线”，拖动画布从任意角度观察时间。',
     tags:['Three.js','视频处理','时空可视化'], cat:'TOOL',
     cta:'堆叠时间',
@@ -100,8 +111,10 @@ grid.innerHTML = projects.map((p,i)=>{
   const dirMedia = i%2===0 ? 'from-l' : 'from-r';
   const playBtn = p.demo
     ? `<button class="btn btn-primary" data-play="${p.demo}" data-name="${p.en}">${p.cta||'在线试玩'}<span class="btn-arrow">→</span></button>`
-    : '';
-  const liveTag = p.demo ? '<span class="live">在线</span>' : '';
+    : p.site
+      ? `<a class="btn btn-primary" href="${p.site}" target="_blank" rel="noopener">${p.cta||'访问官网'}<span class="btn-arrow">→</span></a>`
+      : '';
+  const liveTag = p.demo ? '<span class="live">在线</span>' : p.site ? '<span class="live">官网</span>' : '';
   return `
   <article class="work-card${flip}" data-cat="${p.cat}"${p.en==='Fireworks Studio'?' data-fw="1"':''}${p.en==='Drone Show'?' data-drone="1"':''}${p.en==='Bird Flight Safari'?' data-bird="1"':''}${p.en==='Traveling Cowboy'?' data-cowboy="1"':''}${p.en==='Space-Time Cube'?' data-cube="1"':''}>
     <div class="work-media reveal ${dirMedia}">
