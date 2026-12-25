@@ -74,37 +74,7 @@ const projects = [
     demo:null
   },
   {
-    idx:'09', name:'WildCode 桌面壁纸', en:'WildCode Wallpaper',
-    desc:'Windows 桌面壁纸软件：图片、HTML 动态页面、视频都能一键铺到桌面，支持 AI 生成壁纸、主题包与界面皮肤。',
-    tags:['Electron','TypeScript','桌面应用'], cat:'WALLPAPER',
-    cta:'访问官网',
-    cover:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/wallpaper/wall-aurora.jpg',
-    site:'https://wallpaper.wildcode.cn',
-    repo:'https://github.com/KBrown102/wildcode-wallpaper',
-    demo:null
-  },
-  {
-    idx:'10', name:'WildCode 工具箱', en:'WildCode Toolbox',
-    desc:'Windows 系统清理与效率工具箱：内存清理、垃圾扫描、进程与开机项管理，外加文件互传、Everything 式搜索等八个组件。',
-    tags:['Python','WebView2','Windows 工具'], cat:'TOOL',
-    cta:'访问官网',
-    cover:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/toolbox/bg-deep.jpg',
-    site:'https://toolbox.wildcode.cn',
-    repo:'https://github.com/KBrown102/wildcode-toolbox',
-    demo:null
-  },
-  {
-    idx:'11', name:'WildCode 桌面整理', en:'WildCode Desktop Organizer',
-    desc:'Windows 桌面图标分区整理工具：隐藏系统图标，改用桌面层半透明分区自动归类，可拖动、折叠、锁定、搜索，9 套皮肤免费，不移动任何文件。',
-    tags:['Python','PySide6','桌面应用'], cat:'TOOL',
-    cta:'访问官网',
-    cover:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/organizer/bg-dawn.jpg',
-    site:'https://organizer.wildcode.cn',
-    repo:'https://github.com/KBrown102/wildcode-desktop-organizer',
-    demo:null
-  },
-  {
-    idx:'12', name:'时空立方体', en:'Space-Time Cube',
+    idx:'09', name:'时空立方体', en:'Space-Time Cube',
     desc:'把视频每一帧按时间堆叠成半透明柱体——用伪 4D 的视角看 3D 的世界，运动的轨迹在柱体里变成发光的“世界线”，拖动画布从任意角度观察时间。',
     tags:['Three.js','视频处理','时空可视化'], cat:'TOOL',
     cta:'堆叠时间',
@@ -145,6 +115,76 @@ grid.innerHTML = projects.map((p,i)=>{
   </article>`;
 }).join('');
 
+/* ============ 数据：桌面产品 ============ */
+const desktops = [
+  {
+    name:'WildCode 桌面壁纸', en:'WildCode Wallpaper',
+    tag:'一张桌面，装得下三种壁纸',
+    points:[
+      '图片、整页 HTML 动态页、视频，三种壁纸都能铺',
+      'AI 生成壁纸，自带壁纸库与主题包',
+      '软件本身也能换皮肤'
+    ],
+    ver:'v0.5.0',
+    meta:'Windows 10 / 11 · 安装版 + 免安装版',
+    shot:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/wallpaper/wall-aurora.jpg',
+    site:'https://wallpaper.wildcode.cn',
+    repo:'https://github.com/KBrown102/wildcode-wallpaper',
+    dl:'https://github.com/KBrown102/wildcode-wallpaper/releases/latest'
+  },
+  {
+    name:'WildCode 工具箱', en:'WildCode Toolbox',
+    tag:'电脑管家常用的那几件事，都在这',
+    points:[
+      '内存清理、垃圾清理、进程管理、应用卸载、启动项',
+      '外加低空间预警、项目便签、加速与文件搜索',
+      '组件各自独立，用不到的不装'
+    ],
+    ver:'v3.12',
+    meta:'Windows 10 / 11 · 单文件安装包',
+    shot:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/toolbox/bg-deep.jpg',
+    logo:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/toolbox/icon-toolbox.png',
+    site:'https://toolbox.wildcode.cn',
+    repo:'https://github.com/KBrown102/wildcode-toolbox',
+    dl:'https://github.com/KBrown102/wildcode-toolbox/releases/latest'
+  },
+  {
+    name:'WildCode 桌面整理', en:'Desktop Organizer',
+    tag:'桌面整理，不是把图标换个地方堆',
+    points:[
+      '隐藏系统图标，改用桌面层半透明分区自动归类',
+      '不移动任何文件，随时能还原',
+      '九套皮肤全免费，每个分区可单独调'
+    ],
+    ver:'v1.0.2',
+    meta:'Windows 10 / 11 · 安装版 + 免安装版',
+    shot:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/organizer/bg-dawn.jpg',
+    site:'https://organizer.wildcode.cn',
+    repo:'https://github.com/KBrown102/wildcode-desktop-organizer',
+    dl:'https://github.com/KBrown102/wildcode-desktop-organizer/releases/latest'
+  }
+];
+
+const deskGrid = document.getElementById('deskGrid');
+if(deskGrid) deskGrid.innerHTML = desktops.map((d,i)=>`
+  <article class="desk-card reveal ${i%2?'from-r':'from-l'}">
+    <div class="desk-shot${d.logo?' has-logo':''}">
+      <img src="${d.shot}" alt="${d.en} 界面" loading="lazy">
+      ${d.logo?`<img class="desk-logo" src="${d.logo}" alt="${d.name} 图标">`:''}
+      <span class="v">${d.ver}</span>
+    </div>
+    <div class="desk-body">
+      <h3>${d.name}<span class="en">${d.en}</span></h3>
+      <p class="desk-tag">${d.tag}</p>
+      <ul class="desk-list">${d.points.map(t=>`<li>${t}</li>`).join('')}</ul>
+      <div class="desk-meta">${d.meta}</div>
+      <div class="desk-acts">
+        <a class="btn btn-primary" href="${d.site}" target="_blank" rel="noopener">访问官网<span class="btn-arrow">→</span></a>
+        <a class="btn btn-ghost" href="${d.dl}" target="_blank" rel="noopener">下载</a>
+      </div>
+    </div>
+  </article>`).join('');
+
 /* ============ 作品分类筛选 ============ */
 document.querySelectorAll('.filter-btn').forEach(btn=>{
   btn.addEventListener('click',()=>{
@@ -165,7 +205,7 @@ document.querySelectorAll('.filter-btn').forEach(btn=>{
 
 /* ============ 渲染：游戏宇宙代表作品 ============ */
 const labGrid = document.getElementById('gameLabGrid');
-const labGames = projects.filter(p=>p.cat==='GAME'&&p.demo).slice(0,3);
+const labGames = projects.filter(p=>p.demo).slice(0,4);
 labGrid.innerHTML = labGames.map(p=>`
   <div class="glab-game reveal">
     <img src="${p.cover}" alt="${p.en}" loading="lazy">
@@ -183,11 +223,14 @@ const journey = [
   {year:'2025', tag:'用 AI 干活', title:'第一次交付', text:'Trae 发布，用它从零做了两个 Unity 辅助工具：赛车机模拟器、CDK 生成器。第一次让 AI 产出能交付的东西。'},
   {year:'2026 春', tag:'巴别塔', title:'没建成的塔', text:'想做一个直播弹幕互动建塔游戏，系统越加越多，最后弃坑。野心先到，能力后到。'},
   {year:'2026.05', tag:'游戏工厂', title:'回到荒野', text:'创业告一段落，回家重新出发。先造了「神经元大脑」，让 AI 自己产生灵感、自己做游戏。'},
-  {year:'2026.07', tag:'第一个游戏', title:'留白与治愈', text:'治愈向、无关卡、留白。7 月 12 日第一个小游戏诞生，验证了灵感 + 自动化的流程。'},
+  {year:'2026.07', tag:'第一个游戏', title:'留白与治愈', text:'治愈向、无关卡、留白。7 月 11 日第一个小游戏「枯山水」诞生，验证了灵感 + 自动化的流程。'},
   {year:'2026.08', tag:'开源', title:'交给世界', text:'攒下了第一批作品，开始整理上传 GitHub。原创公开发布，交给世界。'},
   {year:'2026.08', tag:'野码', title:'有了这个念头', text:'荒野 + 程序员 = WILD CODE。野码的念头，从这一刻开始。'},
+  {year:'2026.09', tag:'门牌', title:'野码有了自己的地址', text:'9 月 13 日注册 wildcode.cn 与 wildcode.club，主站上线。作品一个个从 GitHub 仓库搬进自己的域名，第一批子站挂上泛解析。'},
   {year:'2026.10', tag:'重庆', title:'再出发', text:'10 月 4 日落地重庆，和以前的老同事俩人准备创业。一边帮他完成手头的项目，一边研究怎么接新项目。'},
-  {year:'NOW', tag:'远征', title:'未完待续', text:'个人网站上线，把做的东西给更多人看。游戏社区、视频号……荒野还在跑。'}
+  {year:'2026.12', tag:'桌面', title:'从网页走进桌面', text:'壁纸、工具箱、桌面整理三款 Windows 软件上线，各有独立官网、安装包和版本号。做的东西第一次能装进别人的电脑。'},
+  {year:'2026.12', tag:'五百', title:'第 500 个小游戏', text:'从 7 月 11 日的「枯山水」开始，几乎每天一个，攒到第 500 个。灵感、实现、测试，一个人加 AI，跑完了这一程。'},
+  {year:'NOW', tag:'远征', title:'未完待续', text:'作品站、游戏宇宙、桌面产品三条线同时在跑。接下来是把它们连起来——社区、账号、作品集，拼成一个完整的野码。'}
 ];
 document.getElementById('journeyLine').innerHTML = journey.map((j,i)=>`
   <div class="jl-node reveal ${i%2?'from-r':'from-l'}">
@@ -201,10 +244,10 @@ document.getElementById('journeyLine').innerHTML = journey.map((j,i)=>`
 
 /* ============ 悬浮导航 + 回到顶部 ============ */
 (function(){
-  const secs = [['top','首页'],['works','作品'],['connect','交流'],['gamelab','游戏宇宙'],['about','关于'],['journey','成长线'],['contact','联系']];
+  const secs = [['top','首页'],['works','作品'],['desktop','桌面产品'],['connect','交流'],['gamelab','游戏宇宙'],['about','关于'],['journey','成长线'],['contact','联系']];
   const nav = document.getElementById('dotNav');
   if(!nav) return;
-  const icons = {top:'M3 11 12 3l9 8M5 10v11h14V10',works:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',connect:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',gamelab:'M6 12h4m-2-2v4M13 12h.01M16 12h.01M7 6h10a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4z',about:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4.4 0-8 2.7-8 6h16c0-3.3-3.6-6-8-6z',journey:'M5 21V4M5 4h13l-3 4 3 4H5',contact:'M4 6h16v12H4zM4 7l8 6 8-6'};
+  const icons = {top:'M3 11 12 3l9 8M5 10v11h14V10',works:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',desktop:'M3 4h18v12H3zM8 20h8M12 16v4',connect:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',gamelab:'M6 12h4m-2-2v4M13 12h.01M16 12h.01M7 6h10a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4z',about:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4.4 0-8 2.7-8 6h16c0-3.3-3.6-6-8-6z',journey:'M5 21V4M5 4h13l-3 4 3 4H5',contact:'M4 6h16v12H4zM4 7l8 6 8-6'};
   nav.innerHTML = secs.map(s=>`<a href="#${s[0]}" data-dot="${s[0]}" title="${s[1]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[s[0]]}"/></svg><b>${s[1]}</b></a>`).join('');
   const dots = [...nav.children];
   dots.forEach(d=>d.addEventListener('click',e=>{
@@ -535,6 +578,7 @@ document.addEventListener('mouseout',e=>{
     h.face = h.vx < 0 ? -1 : (h.vx > 0 ? 1 : h.face);
     h.el.style.transform = `translate(${Math.round(h.x)}px,${Math.round(h.y)}px) scaleX(${h.face})`;
     h.el.style.zIndex = depth(h);
+    if(h.el.__rig) h.el.__rig.gait = Math.min(1, Math.abs(h.vx) / 6);   /* 把速度喂给骨架：跑起来才倒腾腿 */
   }
 
   const sy0 = window.scrollY;                          /* 出生在用户当前视野（文档坐标） */
