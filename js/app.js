@@ -94,7 +94,17 @@ const projects = [
     demo:null
   },
   {
-    idx:'11', name:'时空立方体', en:'Space-Time Cube',
+    idx:'11', name:'WildCode 桌面整理', en:'WildCode Desktop Organizer',
+    desc:'Windows 桌面图标分区整理工具：隐藏系统图标，改用桌面层半透明分区自动归类，可拖动、折叠、锁定、搜索，9 套皮肤免费，不移动任何文件。',
+    tags:['Python','PySide6','桌面应用'], cat:'TOOL',
+    cta:'访问官网',
+    cover:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/organizer/bg-dawn.jpg',
+    site:'https://organizer.wildcode.cn',
+    repo:'https://github.com/KBrown102/wildcode-desktop-organizer',
+    demo:null
+  },
+  {
+    idx:'12', name:'时空立方体', en:'Space-Time Cube',
     desc:'把视频每一帧按时间堆叠成半透明柱体——用伪 4D 的视角看 3D 的世界，运动的轨迹在柱体里变成发光的“世界线”，拖动画布从任意角度观察时间。',
     tags:['Three.js','视频处理','时空可视化'], cat:'TOOL',
     cta:'堆叠时间',
