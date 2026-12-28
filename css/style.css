@@ -731,7 +731,7 @@ footer{border-top:1px solid var(--line-soft);padding:40px 0 60px}
 
 /* ============ 桌面产品 ============ */
 .desk{padding:130px 0 20px}
-.desk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.desk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:56px}
 .desk-card{
   position:relative;display:flex;flex-direction:column;overflow:hidden;
   border:1px solid var(--line-soft);border-radius:18px;background:rgba(14,18,26,.55);

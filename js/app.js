@@ -140,7 +140,7 @@ const desktops = [
       '外加低空间预警、项目便签、加速与文件搜索',
       '组件各自独立，用不到的不装'
     ],
-    ver:'v3.12',
+    ver:'v3.12.0.1',
     meta:'Windows 10 / 11 · 单文件安装包',
     shot:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/toolbox/bg-deep.jpg',
     logo:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/toolbox/icon-toolbox.png',
@@ -156,12 +156,27 @@ const desktops = [
       '不移动任何文件，随时能还原',
       '九套皮肤全免费，每个分区可单独调'
     ],
-    ver:'v1.0.2',
+    ver:'v1.1.0',
     meta:'Windows 10 / 11 · 安装版 + 免安装版',
     shot:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/organizer/bg-dawn.jpg',
     site:'https://organizer.wildcode.cn',
     repo:'https://github.com/KBrown102/wildcode-desktop-organizer',
     dl:'https://github.com/KBrown102/wildcode-desktop-organizer/releases/latest'
+  },
+  {
+    name:'WildCode 获客雷达', en:'WildCode LeadRadar',
+    tag:'群聊和平台里的需求，扫成能跟进的线索',
+    points:[
+      '抖音群、微信群、QQ 群导入与平台公开搜索，多源接进同一个消息泵',
+      '规则粗筛 + AI 需求识别，线索收件箱、开场白、人工触达与每日简报',
+      '数据只存本机，不主动私信；平台扫描用独立浏览器配置'
+    ],
+    ver:'v3.0.0',
+    meta:'Windows 10 / 11 · 安装版 + 便携版 · 内置抖音群采集器',
+    shot:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/leadradar/app-overview.png',
+    site:'https://leadradar.wildcode.cn',
+    repo:'https://github.com/KBrown102/wildcode-leadradar',
+    dl:'https://github.com/KBrown102/wildcode-leadradar/releases/latest'
   }
 ];
 
@@ -228,7 +243,7 @@ const journey = [
   {year:'2026.08', tag:'野码', title:'有了这个念头', text:'荒野 + 程序员 = WILD CODE。野码的念头，从这一刻开始。'},
   {year:'2026.09', tag:'门牌', title:'野码有了自己的地址', text:'9 月 13 日注册 wildcode.cn 与 wildcode.club，主站上线。作品一个个从 GitHub 仓库搬进自己的域名，第一批子站挂上泛解析。'},
   {year:'2026.10', tag:'重庆', title:'再出发', text:'10 月 4 日落地重庆，和以前的老同事俩人准备创业。一边帮他完成手头的项目，一边研究怎么接新项目。'},
-  {year:'2026.12', tag:'桌面', title:'从网页走进桌面', text:'壁纸、工具箱、桌面整理三款 Windows 软件上线，各有独立官网、安装包和版本号。做的东西第一次能装进别人的电脑。'},
+  {year:'2026.12', tag:'桌面', title:'从网页走进桌面', text:'壁纸、工具箱、桌面整理、获客雷达四款 Windows 软件上线，各有独立官网、安装包和版本号。做的东西第一次能装进别人的电脑。'},
   {year:'2026.12', tag:'五百', title:'第 500 个小游戏', text:'从 7 月 11 日的「枯山水」开始，几乎每天一个，攒到第 500 个。灵感、实现、测试，一个人加 AI，跑完了这一程。'},
   {year:'NOW', tag:'远征', title:'未完待续', text:'作品站、游戏宇宙、桌面产品三条线同时在跑。接下来是把它们连起来——社区、账号、作品集，拼成一个完整的野码。'}
 ];
