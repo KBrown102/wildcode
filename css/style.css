@@ -15,6 +15,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
 body{
   background:var(--bg);
   color:var(--ink);
@@ -317,10 +318,19 @@ nav{
   transition:background .2s,transform .2s;
 }
 .glab-game .play:hover{background:var(--orange);color:#0A0C12;transform:scale(1.08)}
-.gamelab-more{
-  margin-top:36px;text-align:center;color:var(--dim);font-size:14px;letter-spacing:.1em;
+.glab-entry{
+  display:flex;align-items:center;justify-content:space-between;gap:28px;
+  margin-top:36px;padding:26px 30px;border-radius:16px;
+  border:1px solid var(--line);background:rgba(14,18,26,.6);
+  text-decoration:none;color:var(--ink);
+  transition:border-color .25s,transform .25s,box-shadow .45s;
 }
-.gamelab-more b{color:var(--orange);font-weight:600}
+.glab-entry:hover{border-color:rgba(255,106,61,.5);transform:translateY(-2px);box-shadow:0 20px 50px -26px rgba(255,106,61,.55)}
+.glab-entry .t{font-size:18px;font-weight:700;letter-spacing:.02em}
+.glab-entry .t .en{display:block;font-family:var(--font-disp);font-size:11.5px;letter-spacing:.24em;color:var(--orange);margin-top:7px;text-transform:uppercase}
+.glab-entry p{font-size:13.5px;color:var(--dim);margin-top:10px;max-width:58ch;line-height:1.7}
+.glab-entry .btn{flex:none}
+@media (max-width:900px){.glab-entry{flex-direction:column;align-items:flex-start;gap:18px}}
 @media (max-width:900px){
   .gamelab-head{grid-template-columns:1fr;gap:20px}
   .gamelab-stat{justify-content:flex-start}

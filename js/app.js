@@ -1,4 +1,4 @@
-﻿
+
 /* ============ 数据：项目 ============ */
 const projects = [
   {
@@ -11,7 +11,16 @@ const projects = [
     demo:'https://survivors.wildcode.cn/'
   },
   {
-    idx:'02', name:'飞鸟巡游', en:'Bird Flight Safari',
+    idx:'02', name:'豆豆下班了', en:'Doudou Off Work',
+    desc:'拼豆收纳解谜：把熨好的作品一颗颗拆回同色瓶子。车只接自己颜色的豆，还只能拆最外圈；站台就几个，被埋住的颜色只能干等着占位。没有倒计时，压力全来自站台不够站。',
+    tags:['Canvas','拼豆','收纳解谜'], cat:'GAME',
+    cta:'帮它们下班',
+    cover:'assets/covers/doudou-offwork.jpg',
+    repo:'https://github.com/KBrown102/doudou-offwork',
+    demo:'https://kbrown102.github.io/doudou-offwork/'
+  },
+  {
+    idx:'03', name:'飞鸟巡游', en:'Bird Flight Safari',
     desc:'俯视角飞鸟向上穿越五个场景的循环小游戏——从星空银河到冰原，一镜到底的飞行体验。',
     tags:['Three.js','Canvas','壁纸场景'], cat:'WALLPAPER',
     cta:'起飞巡游',
@@ -20,7 +29,7 @@ const projects = [
     demo:'https://safari.wildcode.cn/'
   },
   {
-    idx:'03', name:'旅行牛仔', en:'Traveling Cowboy',
+    idx:'04', name:'旅行牛仔', en:'Traveling Cowboy',
     desc:'西部主题网页休闲游戏原型，纯前端实现，打开浏览器即可游玩，在荒野中踏上旅途。',
     tags:['JavaScript','HTML5','壁纸场景'], cat:'WALLPAPER',
     cta:'上路出发',
@@ -29,7 +38,7 @@ const projects = [
     demo:'https://cowboy.wildcode.cn/'
   },
   {
-    idx:'04', name:'烟花工坊 · 配方师', en:'Fireworks Studio',
+    idx:'05', name:'烟花工坊 · 配方师', en:'Fireworks Studio',
     desc:'像调酒一样调配烟花：火药配比、颜色、爆炸形态与节奏，画布实时发射预览，配方保存复用。从一捧火药，到满天星河。',
     tags:['Canvas','粒子系统','创意工具'], cat:'TOOL',
     cta:'放场烟花',
@@ -38,7 +47,7 @@ const projects = [
     demo:'https://fireworks.wildcode.cn/'
   },
   {
-    idx:'05', name:'无人机表演 · 节目编排', en:'Drone Show',
+    idx:'06', name:'无人机表演 · 节目编排', en:'Drone Show',
     desc:'纯前端无人机编队表演编排工具：拖拽时间轴、排布队形、设计灯光，导出 JSON 节目单，实时预览所见即所得。',
     tags:['JavaScript','时间轴编排','创意工具'], cat:'TOOL',
     cta:'排场大秀',
@@ -47,7 +56,7 @@ const projects = [
     demo:'https://drone.wildcode.cn/'
   },
   {
-    idx:'06', name:'拼豆图纸生成器', en:'Perler Bead Generator',
+    idx:'07', name:'拼豆图纸生成器', en:'Perler Bead Generator',
     desc:'把本地图片转成拼豆图纸的网页工具。纯本地运行、图片不上传，无需安装、零依赖。',
     tags:['JavaScript','图像处理','本地工具'], cat:'TOOL',
     cta:'画张图纸',
@@ -56,7 +65,7 @@ const projects = [
     demo:'https://perler.wildcode.cn/'
   },
   {
-    idx:'07', name:'灵感图谱', en:'InspireGraph',
+    idx:'08', name:'灵感图谱', en:'InspireGraph',
     desc:'把灵感诞生做成可观测的机制：多源概念扫描长出带权重的神经元，突触相连、按脑区分块，开可塑性自动演化出灵感种子。',
     tags:['JavaScript','3D 图谱','概念网络'], cat:'TOOL',
     cta:'织张灵感网',
@@ -65,22 +74,22 @@ const projects = [
     demo:'https://inspire.wildcode.cn/'
   },
   {
-    idx:'08', name:'项目结构分析器', en:'Project Analyzer',
-    desc:'读取项目目录自动判断类型（18 套模板）、流程卡点与缺失文件，按 P0–P3 分级给出下一步建议，可打包成桌面工具。',
-    tags:['HTML','本地工具','项目诊断'], cat:'TOOL',
-    cta:'诊断项目',
-    cover:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/covers/project-analyzer.jpg',
-    repo:'https://github.com/KBrown102/project-analyzer',
-    demo:null
-  },
-  {
-    idx:'09', name:'时空立方体', en:'Space-Time Cube',
+    idx:'08', name:'时空立方体', en:'Space-Time Cube',
     desc:'把视频每一帧按时间堆叠成半透明柱体——用伪 4D 的视角看 3D 的世界，运动的轨迹在柱体里变成发光的“世界线”，拖动画布从任意角度观察时间。',
     tags:['Three.js','视频处理','时空可视化'], cat:'TOOL',
     cta:'堆叠时间',
     cover:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/covers/space-time-cube.jpg',
     repo:'https://github.com/KBrown102/space-time-cube',
     demo:'https://spacetime.wildcode.cn/'
+  },
+  {
+    idx:'09', name:'Win98 桌面', en:'Win98 Desktop',
+    desc:'浏览器里的 Win98：我的电脑、回收站、野马图鉴，双击「实验游戏厅」就能翻 40 个原型小游戏。单文件桌面，复古外壳里装着新东西。',
+    tags:['HTML','复古 UI','游戏门面'], cat:'SITE',
+    cta:'进桌面玩',
+    cover:'assets/covers/win98-desktop.jpg',
+    repo:'https://github.com/KBrown102/wildcode-club-win98',
+    demo:'https://win98.wildcode.club/'
   }
 ];
 
@@ -138,7 +147,8 @@ const desktops = [
     points:[
       '内存清理、垃圾清理、进程管理、应用卸载、启动项',
       '外加低空间预警、项目便签、加速与文件搜索',
-      '组件各自独立，用不到的不装'
+      '组件各自独立，用不到的不装',
+      '含项目诊断：读目录判类型、按 P0–P3 给下一步建议（原项目结构分析器已并入）'
     ],
     ver:'v3.17.0.0',
     meta:'Windows 7 SP1 – 11 · 安装版 + 便携版',
@@ -259,7 +269,7 @@ document.getElementById('journeyLine').innerHTML = journey.map((j,i)=>`
 
 /* ============ 悬浮导航 + 回到顶部 ============ */
 (function(){
-  const secs = [['top','首页'],['works','作品'],['desktop','桌面产品'],['connect','交流'],['gamelab','游戏宇宙'],['about','关于'],['journey','成长线'],['contact','联系']];
+  const secs = [['top','首页'],['desktop','桌面产品'],['works','作品'],['connect','交流'],['gamelab','游戏宇宙'],['about','关于'],['journey','成长线'],['contact','联系']];
   const nav = document.getElementById('dotNav');
   if(!nav) return;
   const icons = {top:'M3 11 12 3l9 8M5 10v11h14V10',works:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',desktop:'M3 4h18v12H3zM8 20h8M12 16v4',connect:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',gamelab:'M6 12h4m-2-2v4M13 12h.01M16 12h.01M7 6h10a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4z',about:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4.4 0-8 2.7-8 6h16c0-3.3-3.6-6-8-6z',journey:'M5 21V4M5 4h13l-3 4 3 4H5',contact:'M4 6h16v12H4zM4 7l8 6 8-6'};
