@@ -156,7 +156,7 @@ const desktops = [
       '不移动任何文件，随时能还原',
       '九套皮肤全免费，每个分区可单独调'
     ],
-    ver:'v1.1.1.0',
+    ver:'v1.1.1.1',
     meta:'Windows 10 / 11 · 安装版 + 免安装版',
     shot:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/organizer/bg-dawn.jpg',
     site:'https://organizer.wildcode.cn',
