@@ -203,11 +203,10 @@ if(deskGrid) deskGrid.innerHTML = desktops.map((d,i)=>`
       <h3>${d.name}<span class="en">${d.en}</span></h3>
       <p class="desk-tag">${d.tag}</p>
       <ul class="desk-list">${d.points.map(t=>`<li>${t}</li>`).join('')}</ul>
-      <div class="desk-meta">${d.meta}</div>
+      <div class="desk-meta">${d.meta}${d.extra?` · <a class="desk-extra-link" href="${d.extra.href}" target="_blank" rel="noopener">${d.extra.label}</a>`:''}</div>
       <div class="desk-acts">
         <a class="btn btn-primary" href="${d.site}" target="_blank" rel="noopener">访问官网<span class="btn-arrow">→</span></a>
         <a class="btn btn-ghost" href="${d.dl}" target="_blank" rel="noopener">下载</a>
-        ${d.extra?`<a class="btn btn-ghost" href="${d.extra.href}" target="_blank" rel="noopener">${d.extra.label}</a>`:''}
       </div>
     </div>
   </article>`).join('');
