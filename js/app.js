@@ -140,7 +140,7 @@ const desktops = [
       '外加低空间预警、项目便签、加速与文件搜索',
       '组件各自独立，用不到的不装'
     ],
-    ver:'v3.16.0.0',
+    ver:'v3.16.0.1',
     meta:'Windows 7 SP1 – 11 · 安装版 + 便携版',
     shot:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/toolbox/bg-deep.jpg',
     logo:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/toolbox/icon-toolbox.png',
