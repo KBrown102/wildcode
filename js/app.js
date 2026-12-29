@@ -354,11 +354,10 @@ copyBtn.addEventListener('click',async ()=>{
   setTimeout(()=>{ copyBtn.innerHTML = original; copyBtn.style.color=''; },1800);
 });
 
-/* ============ 复制抖音号 ============ */
-const dyBtn = document.getElementById('copyDouyin');
-if(dyBtn){
-  dyBtn.addEventListener('click',async ()=>{
-    const text = '20769910230';
+/* ============ 复制抖音号（品牌号 / 个人号） ============ */
+document.querySelectorAll('[data-copy-dy]').forEach(btn=>{
+  btn.addEventListener('click',async ()=>{
+    const text = btn.getAttribute('data-copy-dy');
     try{
       await navigator.clipboard.writeText(text);
     }catch(err){
@@ -366,12 +365,12 @@ if(dyBtn){
       ta.value = text; document.body.appendChild(ta);
       ta.select(); document.execCommand('copy'); ta.remove();
     }
-    const original = dyBtn.innerHTML;
-    dyBtn.innerHTML = '已复制';
-    dyBtn.style.color = 'var(--teal)';
-    setTimeout(()=>{ dyBtn.innerHTML = original; dyBtn.style.color=''; },1800);
+    const original = btn.textContent;
+    btn.textContent = '已复制';
+    btn.style.color = 'var(--teal)';
+    setTimeout(()=>{ btn.textContent = original; btn.style.color=''; },1800);
   });
-}
+});
 
 
 /* ============ 导航交互 ============ */
