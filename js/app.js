@@ -140,8 +140,8 @@ const desktops = [
       '外加低空间预警、项目便签、加速与文件搜索',
       '组件各自独立，用不到的不装'
     ],
-    ver:'v3.12.0.1',
-    meta:'Windows 10 / 11 · 单文件安装包',
+    ver:'v3.14.0.0',
+    meta:'Windows 7 SP1 – 11 · 安装版 + 便携版',
     shot:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/toolbox/bg-deep.jpg',
     logo:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/toolbox/icon-toolbox.png',
     site:'https://toolbox.wildcode.cn',
@@ -156,7 +156,7 @@ const desktops = [
       '不移动任何文件，随时能还原',
       '九套皮肤全免费，每个分区可单独调'
     ],
-    ver:'v1.1.0',
+    ver:'v1.1.1.0',
     meta:'Windows 10 / 11 · 安装版 + 免安装版',
     shot:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/organizer/bg-dawn.jpg',
     site:'https://organizer.wildcode.cn',
@@ -171,7 +171,7 @@ const desktops = [
       '规则粗筛 + AI 需求识别，线索收件箱、开场白、人工触达与每日简报',
       '数据只存本机，不主动私信；平台扫描用独立浏览器配置'
     ],
-    ver:'v3.0.0',
+    ver:'v3.1.0',
     meta:'Windows 10 / 11 · 安装版 + 便携版 · 内置抖音群采集器',
     shot:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/leadradar/app-overview.png',
     site:'https://leadradar.wildcode.cn',

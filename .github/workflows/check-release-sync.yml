@@ -1,0 +1,51 @@
+name: Check homepage card versions
+
+on:
+  push:
+    paths:
+      - "js/app.js"
+      - ".github/workflows/check-release-sync.yml"
+  schedule:
+    - cron: "25 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare desktop cards with latest releases
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const app = fs.readFileSync('js/app.js', 'utf8');
+            const products = [
+              { name: 'WildCode 桌面壁纸', repo: 'wildcode-wallpaper' },
+              { name: 'WildCode 工具箱', repo: 'wildcode-toolbox' },
+              { name: 'WildCode 桌面整理', repo: 'wildcode-desktop-organizer' },
+              { name: 'WildCode 获客雷达', repo: 'wildcode-leadradar' },
+            ];
+            const problems = [];
+            for (const p of products) {
+              try {
+                const { data: rel } = await github.rest.repos.getLatestRelease({ owner: 'KBrown102', repo: p.repo });
+                const expect = rel.tag_name;
+                const re = new RegExp(`name:'${p.name}'[\\s\\S]*?ver:'(v[^']+)'`);
+                const m = app.match(re);
+                const got = m ? m[1] : null;
+                if (got !== expect) {
+                  problems.push(`${p.name}：主页 ${got || '未找到'}，最新 Release ${expect}`);
+                }
+              } catch (err) {
+                problems.push(`${p.name}：读取 Release 失败（${err.message}）`);
+              }
+            }
+            if (problems.length) {
+              core.setFailed(`主页桌面产品卡片版本与最新 Release 不一致：\n- ${problems.join('\n- ')}\n请更新 js/app.js 并推送到 main。`);
+              return;
+            }
+            core.info('主页四款桌面产品版本已对齐最新 Release');
