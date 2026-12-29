@@ -171,7 +171,7 @@ const desktops = [
       '规则粗筛 + AI 需求识别，线索收件箱、开场白、人工触达与每日简报',
       '数据只存本机，不主动私信；平台扫描用独立浏览器配置'
     ],
-    ver:'v3.1.0',
+    ver:'v3.2.0',
     meta:'Windows 10 / 11 · 安装版 + 便携版 · 内置抖音群采集器',
     shot:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/leadradar/app-overview.png',
     site:'https://leadradar.wildcode.cn',
