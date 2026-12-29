@@ -74,7 +74,7 @@ const projects = [
     demo:'https://inspire.wildcode.cn/'
   },
   {
-    idx:'08', name:'时空立方体', en:'Space-Time Cube',
+    idx:'09', name:'时空立方体', en:'Space-Time Cube',
     desc:'把视频每一帧按时间堆叠成半透明柱体——用伪 4D 的视角看 3D 的世界，运动的轨迹在柱体里变成发光的“世界线”，拖动画布从任意角度观察时间。',
     tags:['Three.js','视频处理','时空可视化'], cat:'TOOL',
     cta:'堆叠时间',
@@ -83,7 +83,7 @@ const projects = [
     demo:'https://spacetime.wildcode.cn/'
   },
   {
-    idx:'09', name:'Win98 桌面', en:'Win98 Desktop',
+    idx:'10', name:'Win98 桌面', en:'Win98 Desktop',
     desc:'浏览器里的 Win98：我的电脑、回收站、野马图鉴，双击「实验游戏厅」就能翻 40 个原型小游戏。单文件桌面，复古外壳里装着新东西。',
     tags:['HTML','复古 UI','游戏门面'], cat:'SITE',
     cta:'进桌面玩',
@@ -156,7 +156,8 @@ const desktops = [
     logo:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/toolbox/icon-toolbox.png',
     site:'https://toolbox.wildcode.cn',
     repo:'https://github.com/KBrown102/wildcode-toolbox',
-    dl:'https://github.com/KBrown102/wildcode-toolbox/releases/latest'
+    dl:'https://github.com/KBrown102/wildcode-toolbox/releases/latest',
+    extra:{label:'项目结构分析器 · 独立版 ↗', href:'https://kbrown102.github.io/project-analyzer/'}
   },
   {
     name:'WildCode 桌面整理', en:'Desktop Organizer',
@@ -206,6 +207,7 @@ if(deskGrid) deskGrid.innerHTML = desktops.map((d,i)=>`
       <div class="desk-acts">
         <a class="btn btn-primary" href="${d.site}" target="_blank" rel="noopener">访问官网<span class="btn-arrow">→</span></a>
         <a class="btn btn-ghost" href="${d.dl}" target="_blank" rel="noopener">下载</a>
+        ${d.extra?`<a class="btn btn-ghost" href="${d.extra.href}" target="_blank" rel="noopener">${d.extra.label}</a>`:''}
       </div>
     </div>
   </article>`).join('');
@@ -255,6 +257,7 @@ const journey = [
   {year:'2026.10', tag:'重庆', title:'再出发', text:'10 月 4 日落地重庆，和以前的老同事俩人准备创业。一边帮他完成手头的项目，一边研究怎么接新项目。'},
   {year:'2026.12', tag:'桌面', title:'从网页走进桌面', text:'壁纸、工具箱、桌面整理、获客雷达四款 Windows 软件上线，各有独立官网、安装包和版本号。做的东西第一次能装进别人的电脑。'},
   {year:'2026.12', tag:'五百', title:'第 500 个小游戏', text:'从 7 月 11 日的「枯山水」开始，几乎每天一个，攒到第 500 个。灵感、实现、测试，一个人加 AI，跑完了这一程。'},
+  {year:'2026.12', tag:'上镜', title:'把作品搬上镜头', text:'抖音开了号。先发两条讲自己的，播放比发作品好得多——那就别只录屏，把怎么做的、卡在哪也讲出来，一天一条慢慢拍。'},
   {year:'NOW', tag:'远征', title:'未完待续', text:'作品站、游戏宇宙、桌面产品三条线同时在跑。接下来是把它们连起来——社区、账号、作品集，拼成一个完整的野码。'}
 ];
 document.getElementById('journeyLine').innerHTML = journey.map((j,i)=>`
@@ -351,6 +354,26 @@ copyBtn.addEventListener('click',async ()=>{
   copyBtn.style.color = 'var(--teal)';
   setTimeout(()=>{ copyBtn.innerHTML = original; copyBtn.style.color=''; },1800);
 });
+
+/* ============ 复制抖音号 ============ */
+const dyBtn = document.getElementById('copyDouyin');
+if(dyBtn){
+  dyBtn.addEventListener('click',async ()=>{
+    const text = '20769910230';
+    try{
+      await navigator.clipboard.writeText(text);
+    }catch(err){
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    const original = dyBtn.innerHTML;
+    dyBtn.innerHTML = '已复制';
+    dyBtn.style.color = 'var(--teal)';
+    setTimeout(()=>{ dyBtn.innerHTML = original; dyBtn.style.color=''; },1800);
+  });
+}
+
 
 /* ============ 导航交互 ============ */
 const burger = document.getElementById('navBurger');
