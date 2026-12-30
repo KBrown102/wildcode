@@ -136,6 +136,13 @@ const desktops = [
     ],
     ver:'v0.7.0',
     meta:'Windows 10 / 11 · 安装版 + 免安装版',
+    cover:'wall',
+    wallpapers:[
+      {n:'极光雪岭', u:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/wallpaper/wall-aurora.jpg'},
+      {n:'霓虹雨夜', u:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/wallpaper/wall-neon.jpg'},
+      {n:'竹林晨雾', u:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/wallpaper/wall-bamboo.jpg'},
+      {n:'赤色沙丘', u:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/wallpaper/wall-dune.jpg'}
+    ],
     shot:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/wallpaper/wall-aurora.jpg',
     site:'https://wallpaper.wildcode.cn',
     repo:'https://github.com/KBrown102/wildcode-wallpaper',
@@ -152,8 +159,13 @@ const desktops = [
     ],
     ver:'v3.17.0.0',
     meta:'Windows 7 SP1 – 11 · 安装版 + 便携版',
-    shot:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/toolbox/bg-deep.jpg',
-    logo:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/toolbox/icon-toolbox.png',
+    cover:'shots',
+    shots:[
+      {n:'内存清理', u:'assets/desk/toolbox-memory.jpg'},
+      {n:'主题设置', u:'assets/desk/toolbox-theme.jpg'},
+      {n:'组件中心', u:'assets/desk/toolbox-components.jpg'}
+    ],
+    shot:'assets/desk/toolbox-memory.jpg',
     site:'https://toolbox.wildcode.cn',
     repo:'https://github.com/KBrown102/wildcode-toolbox',
     dl:'https://github.com/KBrown102/wildcode-toolbox/releases/latest',
@@ -167,8 +179,9 @@ const desktops = [
       '不移动任何文件，随时能还原',
       '主窗口集中管分区、九套免费皮肤、设置与官网'
     ],
-    ver:'v1.2.2.0',
+    ver:'v1.2.2.1',
     meta:'Windows 10 / 11 · 安装版 + 免安装版',
+    cover:'org',
     shot:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/organizer/bg-dawn.jpg',
     site:'https://organizer.wildcode.cn',
     repo:'https://github.com/KBrown102/wildcode-desktop-organizer',
@@ -184,6 +197,12 @@ const desktops = [
     ],
     ver:'v3.3.0',
     meta:'Windows 10 / 11 · 安装版 + 便携版 · 内置抖音群采集器',
+    cover:'shots',
+    shots:[
+      {n:'总览', u:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/leadradar/app-overview.png'},
+      {n:'平台搜索', u:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/leadradar/app-webscan.png'},
+      {n:'设置', u:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/leadradar/app-settings.png'}
+    ],
     shot:'https://wildcode-img.oss-cn-chengdu.aliyuncs.com/leadradar/app-overview.png',
     site:'https://leadradar.wildcode.cn',
     repo:'https://github.com/KBrown102/wildcode-leadradar',
@@ -191,12 +210,71 @@ const desktops = [
   }
 ];
 
+/* ============ 桌面产品封面：可点的演示 ============ */
+/* 桌面整理卡的散乱图标：摊在桌面上的位置 + 自动整理后落进分区的位置 */
+const orgIcons = [
+  {t:'网',lb:'浏览器',bg:'#4C8BF5',z:0},{t:'终',lb:'终端',bg:'#2B2F36',z:0},
+  {t:'算',lb:'计算器',bg:'#8B5CF6',z:0},{t:'记',lb:'记事本',bg:'#3BA55D',z:0},
+  {t:'报',lb:'周报.docx',bg:'#2563EB',z:1},{t:'案',lb:'方案.pdf',bg:'#DC2626',z:1},
+  {t:'预',lb:'预算.xlsx',bg:'#16A34A',z:1},{t:'备',lb:'备忘.txt',bg:'#64748B',z:1},
+  {t:'素',lb:'素材',bg:'#C2710C',z:2},{t:'截',lb:'截图',bg:'#0EA5E9',z:2},
+  {t:'装',lb:'安装包',bg:'#7C3AED',z:2},{t:'份',lb:'备份',bg:'#475569',z:2}
+];
+const orgScatter = [[24,18],[150,40],[300,12],[386,52],
+  [60,118],[196,146],[324,122],[462,152],
+  [16,244],[178,262],[312,236],[452,266]];
+const orgZoneTop = [30,128,226];
+const orgCardLeft = 14, orgCardW = 216, orgPadX = 16, orgSlotX = 50, orgSlotY = 26;
+const orgZoneName = ['程序','文档','其他'];
+
+function coverHTML(d){
+  if(d.cover==='wall'){
+    return `<div class="dc-stage">
+      <div class="dc-wp">
+        ${d.wallpapers.map((w,i)=>`<div class="layer${i?'':' on'}" data-i="${i}" style="background-image:url('${w.u}')"></div>`).join('')}
+        <img class="win" src="assets/desk/wallpaper-win.jpg" alt="壁纸工具界面" loading="lazy">
+      </div>
+      <div class="dc-name"><span class="dc-dots">${d.wallpapers.map((w,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</span><b data-name>${d.wallpapers[0].n}</b><span class="dc-hint">点一下换壁纸</span></div>
+    </div>`;
+  }
+  if(d.cover==='org'){
+    const icons = orgIcons.map((o,i)=>{
+      const col = i % 4;
+      const tx = orgCardLeft + orgPadX + col*orgSlotX - 5;
+      const ty = orgZoneTop[o.z] + orgSlotY;
+      return `<div class="ico" style="--sx:${orgScatter[i][0]}px;--sy:${orgScatter[i][1]}px;--tx:${tx}px;--ty:${ty}px;transition-delay:${(i%4)*45}ms">
+        <span class="tile" style="background:${o.bg}">${o.t}</span><span class="lb">${o.lb}</span></div>`;
+    }).join('');
+    const zones = orgZoneName.map((n,zi)=>`
+      <div class="zone" style="left:${orgCardLeft}px;top:${orgZoneTop[zi]}px;width:${orgCardW}px;transition-delay:${zi*70}ms">
+        <div class="zh"><i class="zd"></i><span>${n}</span><em>4</em></div></div>`).join('');
+    return `<div class="dc-stage">
+      <div class="dc-org" data-org>
+        ${zones}
+        ${icons}
+      </div>
+      <div class="dc-name"><b data-name>散着 12 个图标</b><span class="dc-hint">点一下自动整理</span></div>
+    </div>`;
+  }
+  /* 真界面截图轮换 */
+  return `<div class="dc-stage">
+    <div class="dc-shots">
+      ${d.shots.map((s,i)=>`<div class="sf${i?'':' on'}" data-i="${i}">
+        <div class="bgi" style="background-image:url('${s.u}')"></div>
+        <img src="${s.u}" alt="${d.en} · ${s.n}"${i?' loading="lazy"':''}>
+      </div>`).join('')}
+    </div>
+    <div class="dc-name"><span class="dc-dots">${d.shots.map((s,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</span><b data-name>${d.shots[0].n}</b><span class="dc-hint">点一下换画面</span></div>
+  </div>`;
+}
+
 const deskGrid = document.getElementById('deskGrid');
 if(deskGrid) deskGrid.innerHTML = desktops.map((d,i)=>`
   <article class="desk-card reveal ${i%2?'from-r':'from-l'}">
-    <div class="desk-shot${d.logo?' has-logo':''}">
-      <img src="${d.shot}" alt="${d.en} 界面" loading="lazy">
-      ${d.logo?`<img class="desk-logo" src="${d.logo}" alt="${d.name} 图标">`:''}
+    <div class="desk-shot" data-cover="${d.cover}" role="button" tabindex="0"
+         data-names="${d.cover==='wall'?d.wallpapers.map(w=>w.n).join('|'):d.cover==='shots'?d.shots.map(s=>s.n).join('|'):''}"
+         aria-label="${d.name}：${d.cover==='org'?'点击自动整理桌面图标':'点击切换演示画面'}">
+      ${coverHTML(d)}
       <span class="v">${d.ver}</span>
     </div>
     <div class="desk-body">
@@ -210,6 +288,50 @@ if(deskGrid) deskGrid.innerHTML = desktops.map((d,i)=>`
       </div>
     </div>
   </article>`).join('');
+
+/* ============ 桌面卡封面：点一下演示 ============ */
+function fitDeskStages(){
+  document.querySelectorAll('.desk-shot .dc-stage').forEach(st=>{
+    const host = st.parentElement;
+    const w = host ? host.clientWidth : 0;
+    if(w) st.style.transform = 'scale(' + (w / 580) + ')';
+  });
+}
+fitDeskStages();
+window.addEventListener('resize', fitDeskStages);
+window.addEventListener('load', fitDeskStages);
+
+document.querySelectorAll('.desk-shot[data-cover]').forEach(shot=>{
+  const cover = shot.dataset.cover;
+  const nameEl = shot.querySelector('[data-name]');
+  const hintEl = shot.querySelector('.dc-hint');
+  const dots = [...shot.querySelectorAll('.dc-dots i')];
+  const frames = [...shot.querySelectorAll('[data-i]')];
+  const names = (shot.dataset.names || '').split('|').filter(Boolean);
+  let idx = 0, organized = false;
+
+  function act(){
+    shot.classList.add('touched');
+    if(cover === 'org'){
+      organized = !organized;
+      const box = shot.querySelector('.dc-org');
+      if(box) box.classList.toggle('on', organized);
+      if(nameEl) nameEl.textContent = organized ? '3 个分区 · 12 个图标' : '散着 12 个图标';
+      if(hintEl) hintEl.textContent = organized ? '再点一下放回' : '点一下自动整理';
+      return;
+    }
+    if(!frames.length) return;
+    idx = (idx + 1) % frames.length;
+    frames.forEach(f=>f.classList.toggle('on', Number(f.dataset.i) === idx));
+    dots.forEach((d,i)=>d.classList.toggle('on', i === idx));
+    if(nameEl && names[idx]) nameEl.textContent = names[idx];
+  }
+
+  shot.addEventListener('click', act);
+  shot.addEventListener('keydown', e=>{
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); act(); }
+  });
+});
 
 /* ============ 作品分类筛选 ============ */
 document.querySelectorAll('.filter-btn').forEach(btn=>{

@@ -757,27 +757,83 @@ footer{border-top:1px solid var(--line-soft);padding:40px 0 60px}
   border-color:rgba(255,106,61,.5);transform:translateY(-6px);
   box-shadow:0 30px 70px -32px rgba(255,106,61,.55);
 }
-.desk-shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-2);border-bottom:1px solid var(--line-soft)}
-.desk-shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
-.desk-card:hover .desk-shot img{transform:scale(1.06)}
+.desk-shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#06080c;border-bottom:1px solid var(--line-soft);cursor:pointer}
+.desk-shot:focus-visible{outline:2px solid rgba(61,224,200,.8);outline-offset:-2px}
+
+/* 封面舞台：逻辑尺寸 580×362，按卡片实际宽度整体缩放，四张卡比例始终一致 */
+.dc-stage{position:absolute;left:0;top:0;width:580px;height:362px;transform-origin:0 0;z-index:1}
+.dc-stage img{display:block;max-width:none;width:auto;height:auto}
+
+/* 名称胶囊 + 指示点 + 操作提示 */
+.dc-name{
+  position:absolute;left:13px;bottom:13px;z-index:5;
+  display:flex;align-items:center;gap:8px;max-width:calc(100% - 90px);
+  font-size:11px;font-weight:700;letter-spacing:.04em;color:#fff;
+  padding:5px 11px;border-radius:99px;background:rgba(8,10,15,.74);
+  border:1px solid rgba(255,255,255,.14);
+}
+.dc-name b{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc-dots{display:flex;align-items:center;gap:4px;flex:none}
+.dc-dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.34);transition:background .35s,width .35s}
+.dc-dots i.on{background:var(--teal);width:13px;border-radius:99px}
+.dc-hint{
+  font-size:10px;font-weight:400;letter-spacing:.02em;color:rgba(255,255,255,.5);
+  white-space:nowrap;flex:none;
+}
+.desk-shot.touched .dc-hint{display:none}
+.desk-shot[data-cover="org"].touched .dc-hint{display:inline}
+
+/* 壁纸卡：桌面壁纸轮换 + 工具浮窗 */
+.dc-wp{position:absolute;inset:0;overflow:hidden}
+.dc-wp .layer{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .75s ease;transform:scale(1.03)}
+.dc-wp .layer.on{opacity:1}
+.dc-wp::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(5,7,11,.6),rgba(5,7,11,.1) 46%,rgba(5,7,11,.5));pointer-events:none}
+.dc-wp .win{
+  position:absolute;right:-18px;bottom:-14px;width:364px;border-radius:9px;
+  box-shadow:0 26px 48px -14px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.14);
+}
+
+/* 工具箱 / 获客雷达：真界面截图轮换，截图以模糊底衬满卡 */
+.dc-shots{position:absolute;inset:0;background:#080a0f;overflow:hidden}
+.dc-shots .sf{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
+.dc-shots .sf.on{opacity:1}
+.dc-shots img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:left center}
+
+/* 桌面整理卡：散乱图标 → 飞进半透明分区 */
+.dc-org{position:absolute;inset:0;background:url('https://wildcode-img.oss-cn-chengdu.aliyuncs.com/organizer/bg-dawn.jpg') center/cover}
+.dc-org::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,16,.16),rgba(6,10,16,.44))}
+.dc-org .ico{
+  position:absolute;left:var(--sx);top:var(--sy);width:44px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;z-index:3;
+  transition:left .72s cubic-bezier(.22,.85,.2,1),top .72s cubic-bezier(.22,.85,.2,1);
+}
+.dc-org.on .ico{left:var(--tx);top:var(--ty)}
+.dc-org .ico .tile{
+  width:32px;height:32px;border-radius:8px;display:grid;place-items:center;
+  font-size:13px;font-weight:700;color:#fff;
+  box-shadow:0 5px 12px -4px rgba(0,0,0,.72),inset 0 0 0 1px rgba(255,255,255,.16);
+}
+.dc-org .ico .lb{
+  font-size:9px;line-height:1.15;color:rgba(255,255,255,.92);
+  text-shadow:0 1px 4px rgba(0,0,0,.95);max-width:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.dc-org .zone{
+  position:absolute;height:86px;border-radius:12px;z-index:2;
+  background:rgba(16,19,26,.58);backdrop-filter:blur(7px);
+  border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 30px -18px rgba(0,0,0,.9);
+  opacity:0;transform:translateY(8px) scale(.985);transition:opacity .45s ease,transform .45s ease;
+}
+.dc-org.on .zone{opacity:1;transform:none}
+.dc-org .zh{display:flex;align-items:center;gap:6px;padding:8px 10px;font-size:10px;color:rgba(255,255,255,.8)}
+.dc-org .zh .zd{width:6px;height:6px;border-radius:50%;background:var(--teal);opacity:.85}
+.dc-org .zh em{margin-left:auto;font-style:normal;font-size:9.5px;color:rgba(255,255,255,.45)}
+
 .desk-shot .v{
-  position:absolute;right:12px;bottom:12px;
+  position:absolute;right:11px;top:11px;z-index:7;
   font-family:var(--font-disp);font-size:11px;font-weight:700;letter-spacing:.1em;
   padding:5px 11px;border-radius:99px;background:rgba(10,12,18,.8);
   color:var(--teal);border:1px solid rgba(61,224,200,.35);
 }
-.desk-shot .desk-logo{
-  position:absolute;left:50%;top:50%;width:88px;height:88px;object-fit:contain;
-  transform:translate(-50%,-52%);border-radius:20px;
-  filter:drop-shadow(0 18px 34px rgba(0,0,0,.55));
-  transition:transform .8s cubic-bezier(.2,.6,.2,1);
-}
-.desk-shot.has-logo::after{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(circle at 50% 52%,rgba(255,106,61,.16),transparent 62%);
-  pointer-events:none;
-}
-.desk-card:hover .desk-shot .desk-logo{transform:translate(-50%,-56%) scale(1.06)}
 .desk-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
 .desk-body h3{font-size:20px;font-weight:900;line-height:1.3}
 .desk-body h3 .en{
