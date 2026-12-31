@@ -424,7 +424,15 @@ const frame = document.getElementById('gameFrame');
 const modalTitle = document.getElementById('modalTitle');
 const modalOpen = document.getElementById('modalOpen');
 let currentDemo = '';
+// 窄屏（手机 / 开发者工具的手机模拟）里不嵌 iframe：弹层内的 iframe 拿到的是
+// 一层被折半的布局视口，游戏会缩在左上角、其余全黑。这种尺寸下直接新开标签页，全屏跑。
+const NARROW = window.matchMedia('(max-width: 820px)');
 function openGame(url,name){
+  if (NARROW.matches) {
+    const win = window.open(url,'_blank','noopener');
+    if (win) return;
+    // 被弹窗拦截才退回弹层
+  }
   currentDemo = url;
   const fl = document.getElementById('frameLoading');
   fl.classList.remove('hide');
